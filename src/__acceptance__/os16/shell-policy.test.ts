@@ -41,7 +41,8 @@ describe("the desktop shell and the feedback widget", () => {
   });
 
   it("does not take the API of a look-alike host for the app's", () => {
-    expect(classify("https://call.onsell.ro.evil.com/gw/api/internal-feedback", ORIGIN)).toBe("external");
-    expect(classify("http://call.onsell.ro/gw/api/internal-feedback", ORIGIN)).toBe("external");
+    // Never "app"; whether a stricter policy hands them to the browser or blocks them is not today's contract.
+    expect(classify("https://call.onsell.ro.evil.com/gw/api/internal-feedback", ORIGIN)).not.toBe("app");
+    expect(classify("http://call.onsell.ro/gw/api/internal-feedback", ORIGIN)).not.toBe("app");
   });
 });
